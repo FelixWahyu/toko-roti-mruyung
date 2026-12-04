@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AboutVideo;
+use App\Models\CafeMenu;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
@@ -16,7 +18,9 @@ class DashboardController extends Controller
     {
         $totalRevenue = Order::where('status', 'completed')->sum('grand_total');
         $totalOrders = Order::count();
-        $totalUsers = User::where('role', 'pelanggan')->count();
+        $totalMenus = CafeMenu::count();
+        $totalVideo = AboutVideo::count();
+        $totalUsers = User::count();
         $totalProduct = Product::count();
         $limitStok = Product::where('stock', '<=', 10)->orderBy('stock', 'asc')->get();
         $recentOrders = Order::with('user')->latest()->take(5)->get();
@@ -130,6 +134,8 @@ class DashboardController extends Controller
         return view('superadmin.dashboard-page', compact(
             'totalRevenue',
             'totalOrders',
+            'totalMenus',
+            'totalVideo',
             'totalUsers',
             'totalProduct',
             'limitStok',
