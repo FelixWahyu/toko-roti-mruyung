@@ -42,119 +42,47 @@
 
             <div class="swiper menu-slider overflow-hidden">
                 <div class="swiper-wrapper py-4 items-stretch">
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/menu-bakmi.webp') }}" alt="Bakmi Nyemek"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                                <div
-                                    class="absolute top-2 right-2 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded">
-                                    BEST SELLER</div>
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Bakmi Nyemek
-                                </h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Bakmi gurih berkuah kental dengan telur, sayuran segar, dan suwiran ayam.
-                                </p>
+                    @forelse ($bestSellers as $menu)
+                        <div class="swiper-slide h-auto">
+                            <div
+                                class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
+                                <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
+                                    @if ($menu->image)
+                                        <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}"
+                                            loading="lazy" decoding="async"
+                                            class="w-full h-full object-cover">
+                                    @else
+                                        <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                            <svg class="w-12 h-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+                                            </svg>
+                                        </div>
+                                    @endif
+                                    <div
+                                        class="absolute top-2 right-2 bg-amber-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                        BEST SELLER</div>
+                                </div>
+                                <div class="p-5 flex flex-col flex-1">
+                                    <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">{{ $menu->name }}
+                                    </h3>
+                                    @if ($menu->description)
+                                        <p class="text-gray-500 text-sm mt-2 line-clamp-2">{{ $menu->description }}</p>
+                                    @endif
 
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 22.000</span>
+                                    <div class="mt-auto pt-4 flex justify-between items-center mt-4">
+                                        <span class="text-amber-600 font-bold text-lg">{{ $menu->formatted_price }}</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/menu-bakaran.webp') }}" alt="Barbeque Paket 1"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Barbeque Paket 1 (2 Org)
-                                </h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Paket bakar-bakaran lengkap untuk 2 orang dengan aneka daging lezat dan saus barbekyu spesial.</p>
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 55.000</span>
-                                </div>
+                    @empty
+                        <div class="swiper-slide h-auto">
+                            <div class="bg-white rounded-md border border-gray-300 h-full flex items-center justify-center p-8">
+                                <p class="text-gray-400 text-sm">Belum ada menu best seller.</p>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/menu-nasi-goreng.jpeg') }}" alt="Nasi Goreng Magelangan"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Nasi Goreng Magelangan
-                                </h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Nasi goreng campur mie khas Magelangan bumbu sedap, lengkap dengan telur dan kerupuk.</p>
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 24.000</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/iga-bakar.webp') }}" alt="Iga Bakar"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Iga Bakar</h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Iga sapi pilihan yang empuk dengan olesan bumbu bakar manis gurih meresap sempurna.</p>
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 57.000</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/menu-ayam-goreng.webp') }}" alt="Nasi Ayam Goreng"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Nasi Ayam Goreng</h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Paket nasi dengan ayam goreng gurih berempah, disajikan bersama lalapan dan sambal mantap.</p>
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 22.000</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide h-auto">
-                        <div
-                            class="bg-white rounded-md overflow-hidden hover:shadow-md transition duration-300 border border-gray-300 h-full flex flex-col">
-                            <div class="h-48 w-full overflow-hidden relative flex-shrink-0">
-                                <img src="{{ asset('images/menus/menu-chiken-katsu.webp') }}" alt="Chiken Katsu"
-                                    loading="lazy" decoding="async"
-                                    class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-5 flex flex-col flex-1">
-                                <h3 class="text-lg font-bold text-gray-900 min-h-[3.5rem] line-clamp-2">Chiken Katsu</h3>
-                                <p class="text-gray-500 text-sm mt-2 line-clamp-2">Fillet dada ayam renyah berbalut tepung krispi dengan saus gurih pendamping.</p>
-                                <div class="mt-auto pt-4 flex justify-between items-center mt-4">
-                                    <span class="text-amber-600 font-bold text-lg">Rp 22.000</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforelse
                 </div>
             </div>
 
@@ -186,16 +114,15 @@
 
             <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10">
                 <div class="flex flex-wrap justify-center gap-2" id="category-filters">
-                    <button onclick="filterMenu('all')"
+                    <button onclick="filterMenu('all', this)" data-category="all"
                         class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold bg-gray-900 text-white transition">Semua</button>
-                    <button onclick="filterMenu('coffee')"
-                        class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Coffee</button>
-                    <button onclick="filterMenu('non-coffee')"
-                        class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Non-Coffee</button>
-                    <button onclick="filterMenu('food')"
-                        class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Makanan</button>
-                    <button onclick="filterMenu('snack')"
-                        class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">Snack</button>
+                    @php
+                        $categoryLabels = ['coffee' => 'Coffee', 'non-coffee' => 'Non-Coffee', 'food' => 'Makanan', 'snack' => 'Snack'];
+                    @endphp
+                    @foreach ($categories as $cat)
+                        <button onclick="filterMenu('{{ $cat }}', this)" data-category="{{ $cat }}"
+                            class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition">{{ $categoryLabels[$cat] ?? ucfirst($cat) }}</button>
+                    @endforeach
                 </div>
 
                 <div class="relative w-full md:w-64">
@@ -210,164 +137,40 @@
             </div>
 
             <div id="menu-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div
-                    class="menu-item coffee bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/kopi-mruyung.webp') }}" alt="Cappucino"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Creamy Milk Coffee</h4>
-                            <p class="text-xs text-gray-500 mt-1">Kopi dengan milk yang tebal dan creamy.</p>
+                @forelse ($cafeMenus as $menu)
+                    <div
+                        class="menu-item {{ $menu->category }} bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
+                        <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+                            @if ($menu->image)
+                                <img src="{{ $menu->image_url }}" alt="{{ $menu->name }}"
+                                    loading="lazy" decoding="async"
+                                    class="w-full h-full object-cover">
+                            @else
+                                <div class="w-full h-full bg-gray-100 flex items-center justify-center">
+                                    <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+                                    </svg>
+                                </div>
+                            @endif
                         </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 15.000</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div
-                    class="menu-item food bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-nasi-goreng.jpeg') }}" alt="Nasi Goreng"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Nasi Goreng Magelangan</h4>
-                            <p class="text-xs text-gray-500 mt-1">Lengkap dengan telur mata sapi, acar dan kerupuk.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 24.000</span>
+                        <div class="flex flex-col justify-between flex-1">
+                            <div>
+                                <h4 class="font-bold text-gray-900">{{ $menu->name }}</h4>
+                                @if ($menu->description)
+                                    <p class="text-xs text-gray-500 mt-1">{{ $menu->description }}</p>
+                                @endif
+                            </div>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-amber-600 font-bold">{{ $menu->formatted_price }}</span>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <div
-                    class="menu-item snack bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/ayam-tepung-pedas-2.webp') }}" alt="Ice Lychee Tea"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
+                @empty
+                    <div class="col-span-full text-center py-10">
+                        <p class="text-gray-400 text-lg">Belum ada data menu cafe.</p>
                     </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Udang Tepung</h4>
-                            <p class="text-xs text-gray-500 mt-1">Udang tepung rasa gurih dan renyah dimulut.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 35.000</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div
-                    class="menu-item food bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/iga-bakar.webp') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Iga Bakar</h4>
-                            <p class="text-xs text-gray-500 mt-1">Daging meltique super empuk dengan kentang dan toping
-                                lengkap.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 57.000</span>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="menu-item food bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-ayam-asam-pedas.webp') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Krengsengan</h4>
-                            <p class="text-xs text-gray-500 mt-1">Krengsengan toping ayam melimpah dan kuah nyemek.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 20.000</span>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="menu-item food bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-ayam-goreng.webp') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Paket Nasi Ayam Goreng</h4>
-                            <p class="text-xs text-gray-500 mt-1">Paket nasi ayam goreng dengan komplit dengan sambal.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 22.000</span>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="menu-item food bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-ayam-kecap.webp') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Ayam Saus Tiram</h4>
-                            <p class="text-xs text-gray-500 mt-1">Paket ayam saus tiram rasa asam manis dan gurih.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 18.000</span>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="menu-item snack bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-hamburger.webp') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Beef Burger</h4>
-                            <p class="text-xs text-gray-500 mt-1">Hamburger dengan daging sapi yang tebal dan sayuran.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 17.500</span>
-                        </div>
-                    </div>
-                </div>
-                <div
-                    class="menu-item snack bg-white rounded-md border border-gray-200 p-4 flex gap-4 hover:shadow-md transition">
-                    <div class="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
-                        <img src="{{ asset('images/menus/menu-roti-bakar.jpeg') }}" alt="French Fries"
-                            loading="lazy" decoding="async"
-                            class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-col justify-between flex-1">
-                        <div>
-                            <h4 class="font-bold text-gray-900">Loaf with Smoke Beef & Melted Cheese</h4>
-                            <p class="text-xs text-gray-500 mt-1">Roti dengan toping keju yang meleleh dan daging sapi
-                                asap.</p>
-                        </div>
-                        <div class="flex justify-between items-center mt-2">
-                            <span class="text-amber-600 font-bold">Rp 25.000</span>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
 
             <div id="no-menu-found" class="hidden text-center py-10">
@@ -614,58 +417,37 @@
             });
         });
 
-        function filterMenu(category) {
+        let activeCategory = 'all';
+
+        function filterMenu(category, clickedBtn) {
+            activeCategory = category;
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(btn => {
-                if (btn.innerText.toLowerCase() === category && category !== 'all') {
-                    // Style handle in JS for simplicity or use CSS class toggle
-                }
                 btn.classList.remove('bg-gray-900', 'text-white');
                 btn.classList.add('bg-gray-100', 'text-gray-600');
             });
 
-            const activeBtn = Array.from(buttons).find(b =>
-                (category === 'all' && b.innerText === 'Semua') ||
-                b.innerText.toLowerCase().replace(' ', '-') === category
-            );
-
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-gray-100', 'text-gray-600');
-                activeBtn.classList.add('bg-gray-900', 'text-white');
+            if (clickedBtn) {
+                clickedBtn.classList.remove('bg-gray-100', 'text-gray-600');
+                clickedBtn.classList.add('bg-gray-900', 'text-white');
             }
-
-            const items = document.querySelectorAll('.menu-item');
-            let hasVisible = false;
-
-            items.forEach(item => {
-                if (category === 'all' || item.classList.contains(category)) {
-                    item.style.display = 'flex';
-                    hasVisible = true;
-                } else {
-                    item.style.display = 'none';
-                }
-            });
 
             searchMenu();
         }
 
         function searchMenu() {
-            const input = document.getElementById('menu-search').value.toLowerCase();
+            const input = document.getElementById('menu-search').value.toLowerCase().trim();
             const items = document.querySelectorAll('.menu-item');
             let hasVisible = false;
 
-            const activeBtn = document.querySelector('.filter-btn.bg-gray-900');
-            let currentCategory = 'all';
-            if (activeBtn.innerText !== 'Semua') {
-                currentCategory = activeBtn.innerText.toLowerCase().replace(' ', '-');
-            }
-
             items.forEach(item => {
-                const title = item.querySelector('h4').innerText.toLowerCase();
-                const desc = item.querySelector('p').innerText.toLowerCase();
+                const titleEl = item.querySelector('h4');
+                const descEl = item.querySelector('p');
+                const title = titleEl ? titleEl.innerText.toLowerCase() : '';
+                const desc = descEl ? descEl.innerText.toLowerCase() : '';
 
-                const matchesCategory = (currentCategory === 'all' || item.classList.contains(currentCategory));
-                const matchesSearch = (title.includes(input) || desc.includes(input));
+                const matchesCategory = (activeCategory === 'all' || item.classList.contains(activeCategory));
+                const matchesSearch = (!input || title.includes(input) || desc.includes(input));
 
                 if (matchesCategory && matchesSearch) {
                     item.style.display = 'flex';

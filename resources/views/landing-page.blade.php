@@ -161,7 +161,7 @@
                         <div class="swiper-wrapper">
                             @foreach ($promoBanners as $slide)
                                 <div class="swiper-slide h-auto">
-                                    <a href="{{ $slide->link ?: '#' }}"
+                                    <a href="{{ $slide->link ?: '#' }}" target="_blank" rel="noopener noreferrer"
                                         class="group flex items-center justify-center w-full aspect-[4/5] overflow-hidden bg-white transition-all duration-300">
                                         <img src="{{ $slide->image_url }}" alt="{{ $slide->title }}"
                                             loading="lazy" decoding="async"

@@ -66,7 +66,7 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+    <!-- <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
         <div class="lg:col-span-2 bg-white p-5 rounded-sm border border-gray-200">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-gray-100">
                 <h3 class="text-base font-bold text-gray-900 tracking-tight">{{ $chartTitle }}</h3>
@@ -135,7 +135,7 @@
                 </div>
             @endif
         </div>
-    </div>
+    </div> -->
 
     @if ($limitStok->isNotEmpty())
         <div class="mt-4 bg-white p-5 rounded-sm border border-gray-200">

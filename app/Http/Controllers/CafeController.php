@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CafeMenu;
 use Illuminate\Http\Request;
 
 class CafeController extends Controller
@@ -15,6 +16,10 @@ class CafeController extends Controller
             ['image' => asset('images/image-sliding/foto13.jpg'), 'link' => '#', 'alt' => 'Promo Potongan Harga']
         ];
 
-        return view("cafe-page", compact('menuSlides'));
+        $cafeMenus = CafeMenu::active()->orderBy('order')->get();
+        $bestSellers = CafeMenu::active()->bestSeller()->orderBy('order')->get();
+        $categories = CafeMenu::active()->select('category')->distinct()->pluck('category');
+
+        return view("cafe-page", compact('menuSlides', 'cafeMenus', 'bestSellers', 'categories'));
     }
 }

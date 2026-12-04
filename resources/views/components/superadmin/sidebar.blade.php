@@ -34,7 +34,7 @@
                 </a>
             </li>
 
-            <li>
+            <!-- <li>
                 <a href="{{ route('admin.reports.index') }}"
                     class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.reports.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -44,7 +44,7 @@
                     </svg>
                     <span>Laporan Penjualan</span>
                 </a>
-            </li>
+            </li> -->
             {{-- @if (auth()->user()->role == 'owner')
                 <li>
                     <a href="{{ route('admin.stock-reports.index') }}"
@@ -61,7 +61,7 @@
             @if (auth()->user()->role == 'admin')
                 <li class="pt-3"><span class="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Manajemen</span></li>
 
-                <li>
+                <!-- <li>
                     <a href="{{ route('admin.orders.index') }}"
                         class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.orders.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,7 +71,7 @@
                         </svg>
                         <span>Pesanan</span>
                     </a>
-                </li>
+                </li> -->
                 <li x-data="{ open: {{ request()->routeIs('admin.products.*') || request()->routeIs('admin.categories.*') || request()->routeIs('admin.units.*') ? 'true' : 'false' }} }">
                     <button @click="open = !open"
                         class="w-full flex items-center justify-between space-x-3 px-3 py-2 rounded-sm text-sm transition-colors text-gray-400 hover:bg-gray-900 hover:text-white">
@@ -81,7 +81,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M6.429 9.75 2.25 12l4.179 2.25m0-4.5 5.571 3 5.571-3m-11.142 0L2.25 7.5 12 2.25l9.75 5.25-4.179 2.25m0 0L21.75 12l-4.179 2.25m0 0 4.179 2.25L12 21.75 2.25 16.5l4.179-2.25m11.142 0-5.571 3-5.571-3" />
                             </svg>
-                            <span>Master Data</span>
+                            <span>Kelola Produk</span>
                         </div>
                         <svg class="w-4 h-4 transform transition-transform" :class="{ 'rotate-180': open }"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -129,7 +129,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                         </svg>
-                        <span>Banner Promo</span>
+                        <span>Promo Banner</span>
                     </a>
                 </li>
 
@@ -141,7 +141,17 @@
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9A2.25 2.25 0 0 0 13.5 5.25h-9A2.25 2.25 0 0 0 2.25 7.5v9A2.25 2.25 0 0 0 4.5 18.75Z" />
                         </svg>
-                        <span>Video Profil</span>
+                        <span>Upload Video</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ route('admin.cafe-menus.index') }}"
+                        class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.cafe-menus.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+                        </svg>
+                        <span>Menu Cafe</span>
                     </a>
                 </li>
             @endif
@@ -159,7 +169,7 @@
             </li>
 
             @if (auth()->user()->role == 'admin')
-                <li>
+                <!-- <li>
                     <a href="{{ route('admin.store-accounts.index') }}"
                         class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.store-accounts.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -169,10 +179,10 @@
                         </svg>
                         <span>Rekening</span>
                     </a>
-                </li>
+                </li> -->
                 <li class="pt-3"><span class="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Pengaturan</span></li>
 
-                <li>
+                <!-- <li>
                     <a href="{{ route('admin.shipping-zones.index') }}"
                         class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.shipping-zones.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -182,7 +192,7 @@
                         </svg>
                         <span>Zona Pengiriman</span>
                     </a>
-                </li>
+                </li> -->
 
                 <li>
                     <a href="{{ route('admin.settings.index') }}"
@@ -194,7 +204,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <span>Profil Toko</span>
+                        <span>Kontak Toko</span>
                     </a>
                 </li>
             @endif
