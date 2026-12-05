@@ -2,9 +2,9 @@
     class="fixed inset-y-0 left-0 w-64 bg-gray-950 text-gray-300 transform transition-transform duration-300 ease-in-out z-30 border-r border-gray-800 md:relative md:translate-x-0 flex flex-col">
 
     <div class="flex items-center justify-center px-6 py-5 border-b border-gray-900">
-        <a href="{{ route('admin.dashboard.index') }}" class="flex items-center space-x-3 text-center">
+        <a href="{{ route('admin.dashboard.index') }}" class="flex flex-col items-center space-x-3 gap-2 text-center">
             @if (isset($globalSettings['store_logo']) && $globalSettings['store_logo']->value)
-                <img class="h-9 w-auto rounded-sm object-contain"
+                <img class="h-12 w-auto rounded-sm object-contain"
                     src="{{ asset('storage/' . $globalSettings['store_logo']->value) }}" alt="Logo Toko">
             @else
                 <div class="h-9 w-9 bg-white text-gray-950 rounded-sm flex items-center justify-center font-bold">
@@ -16,7 +16,7 @@
                 </div>
             @endif
             <span
-                class="font-bold text-base text-white tracking-tight">{{ $globalSettings['store_name']->value ?? 'Toko Roti Mruyung' }}</span>
+                class="font-bold text-lg text-white tracking-tight">{{ $globalSettings['store_name']->value ?? 'Toko Roti Mruyung' }}</span>
         </a>
     </div>
 
@@ -58,7 +58,7 @@
                     </a>
                 </li>
             @endif --}}
-            @if (auth()->user()->role == 'admin')
+            @if (auth()->user()->role == 'admin' || auth()->user()->role == 'owner')
                 <li class="pt-3"><span class="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Manajemen</span></li>
 
                 <!-- <li>
@@ -112,8 +112,8 @@
                         <a href="{{ route('admin.products.index') }}"
                             class="flex items-center space-x-2 px-3 py-1.5 rounded-sm text-sm {{ request()->routeIs('admin.products.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z" />
-</svg>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Zm-3 0a.375.375 0 1 1-.53 0L9 2.845l.265.265Zm6 0a.375.375 0 1 1-.53 0L15 2.845l.265.265Z" />
+                            </svg>
                             <span>Produk</span>
                         </a>
                     </div>
@@ -166,7 +166,7 @@
                 </a>
             </li>
 
-            @if (auth()->user()->role == 'admin')
+            @if (auth()->user()->role == 'admin' || auth()->user()->role == 'owner')
                 <!-- <li>
                     <a href="{{ route('admin.store-accounts.index') }}"
                         class="flex items-center space-x-3 px-3 py-2 rounded-sm text-sm transition-colors {{ request()->routeIs('admin.store-accounts.*') ? 'bg-gray-800 text-white font-semibold' : 'text-gray-400 hover:bg-gray-900 hover:text-white' }}">
@@ -202,7 +202,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
-                        <span>Kontak Toko</span>
+                        <span>Informasi Toko</span>
                     </a>
                 </li>
             @endif

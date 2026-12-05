@@ -1,6 +1,6 @@
 @extends('layouts.superadmin-app')
 @section('content')
-    <h1 class="text-2xl font-bold text-gray-900 tracking-tight mb-6">Profil Toko</h1>
+    <h1 class="text-2xl font-bold text-gray-900 tracking-tight mb-6">Informasi dan Kontak Toko</h1>
     <div class="bg-white p-6 rounded-sm border border-gray-200">
         <form action="{{ route('admin.settings.update') }}" method="POST" enctype="multipart/form-data">
             @csrf

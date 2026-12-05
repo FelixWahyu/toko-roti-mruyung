@@ -26,7 +26,7 @@
                     <td class="px-5 py-3 whitespace-nowrap text-right text-sm font-medium">
                         <div class="flex items-center justify-end space-x-1.5">
                             @php
-                                $canEdit = auth()->user()->role === 'owner' || (auth()->user()->role === 'admin' && $user->role !== 'owner');
+                                $canEdit = auth()->user()->role === 'owner';
                                 $canDelete = (auth()->user()->role === 'owner' || (auth()->user()->role === 'admin' && $user->role !== 'owner')) && auth()->id() !== $user->id;
                             @endphp
 

@@ -5,6 +5,7 @@
     </div>
 
     <div class="items-center justify-between mb-4 lg:flex">
+        @if(auth()->user()->role == 'owner')
         <a href="{{ route('admin.users.create') }}"
             class="inline-flex items-center space-x-2 bg-gray-900 mb-4 lg:mb-0 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-sm text-sm transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -14,6 +15,7 @@
             </svg>
             <span>Tambah Pengguna</span>
         </a>
+        @endif
         <form action="{{ route('admin.users.index') }}" method="GET" id="search-form">
             <div class="relative">
                 <input type="text" name="search" id="search-input" placeholder="Cari pengguna..."

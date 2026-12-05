@@ -93,26 +93,27 @@ Route::middleware(['auth', 'role:admin,owner'])->prefix('admin')->name('admin.')
     Route::patch('profile', [AdminProfileController::class, 'update'])->name('profile.update');
     Route::delete('profile/photo', [AdminProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
 
+    Route::resource('categories', CategoryController::class);
+    Route::resource('units', UnitController::class);
+    Route::resource('products', ProduksController::class);
 
-    Route::middleware('role:admin')->group(function () {
-        Route::resource('categories', CategoryController::class);
-        Route::resource('units', UnitController::class);
-        Route::resource('products', ProduksController::class);
+    Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+    Route::patch('orders/{order}', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
 
-        Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
-        Route::get('orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-        Route::patch('orders/{order}', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
+    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::resource('store-accounts', BankAccountController::class);
+    Route::resource('shipping-zones', ShippingZoneController::class);
+    Route::resource('promo-banners', PromoBannerController::class);
+    Route::resource('about-videos', AboutVideoController::class);
+    Route::resource('cafe-menus', CafeMenuController::class);
 
-        Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
-        Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
-        Route::resource('store-accounts', BankAccountController::class);
-        Route::resource('shipping-zones', ShippingZoneController::class);
-        Route::resource('promo-banners', PromoBannerController::class);
-        Route::resource('about-videos', AboutVideoController::class);
-        Route::resource('cafe-menus', CafeMenuController::class);
+    Route::get('users', [UserController::class, 'index'])->name('users.index');
+     Route::middleware('role:owner')->group(function () {
+         Route::resource('users', UserController::class)->except(['index']);
     });
-
-    Route::resource('users', UserController::class);
+    
 
     Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('reports/pdf', [ReportController::class, 'exportPDF'])->name('reports.pdf');
